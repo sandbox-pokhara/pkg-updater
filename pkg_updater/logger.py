@@ -1,8 +1,6 @@
 import logging
 import sys
-from logging import Formatter
-from logging import LogRecord
-from logging import StreamHandler
+from logging import Formatter, LogRecord, StreamHandler
 
 
 class ColorFormatter(logging.Formatter):

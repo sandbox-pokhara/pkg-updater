@@ -1,9 +1,7 @@
 import logging
-from logging import Handler
-from logging import LogRecord
+from logging import Handler, LogRecord
 
-from PyQt6.QtCore import QObject
-from PyQt6.QtCore import pyqtSignal
+from PyQt6.QtCore import QObject, pyqtSignal
 
 COLORS = {
     logging.DEBUG: "#0071A6",

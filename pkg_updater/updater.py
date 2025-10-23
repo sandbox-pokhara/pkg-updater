@@ -1,13 +1,12 @@
 import subprocess
 from argparse import Namespace
-from subprocess import PIPE
-from subprocess import Popen
-from subprocess import check_output
+from subprocess import PIPE, Popen, check_output
 from threading import Condition
 
 from PyQt6.QtCore import QThread
 
 from pkg_updater import logger
+from pkg_updater.startup import create_startup_bat
 
 # hide flashing console when using pythonw
 startupinfo = subprocess.STARTUPINFO()
@@ -31,9 +30,7 @@ def install_updates(pkg_name: str, extra_index_url: str = ""):
         cmd += ["--extra-index-url", extra_index_url]
 
     logger.info("Installing updates...")
-    with Popen(
-        cmd, stdout=PIPE, stderr=PIPE, text=True, startupinfo=startupinfo
-    ) as p:
+    with Popen(cmd, stdout=PIPE, stderr=PIPE, text=True, startupinfo=startupinfo) as p:
         if p.stdout:
             for line in p.stdout:
                 line = line.strip()
@@ -53,19 +50,17 @@ class UpdaterThread(QThread):
         self.args = args
 
     def run(self):
+        if self.args.add_to_startup:
+            create_startup_bat()
         logger.info(f"Next update in {self.args.delay_first}s...")
         with self.update_condition:
             self.update_condition.wait(self.args.delay_first)
         while True:
             try:
-                if get_is_up_to_date(
-                    self.args.package_name, self.args.extra_index_url
-                ):
+                if get_is_up_to_date(self.args.package_name, self.args.extra_index_url):
                     logger.info("Already up to date.")
                 else:
-                    install_updates(
-                        self.args.package_name, self.args.extra_index_url
-                    )
+                    install_updates(self.args.package_name, self.args.extra_index_url)
                     logger.info("Complete.")
             except Exception:
                 logger.exception("Unhandled exception occurred.")

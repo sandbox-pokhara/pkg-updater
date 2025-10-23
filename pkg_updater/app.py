@@ -1,35 +1,31 @@
 import ctypes
 import logging
 import sys
-from argparse import ArgumentParser
-from argparse import Namespace
+from argparse import ArgumentParser, Namespace
 from logging import Formatter
 from pathlib import Path
 from threading import Condition
 from typing import Optional
 
 from PyQt6.QtCore import QCoreApplication
-from PyQt6.QtGui import QAction
-from PyQt6.QtGui import QCloseEvent
-from PyQt6.QtGui import QFont
-from PyQt6.QtGui import QIcon
-from PyQt6.QtWidgets import QApplication
-from PyQt6.QtWidgets import QMainWindow
-from PyQt6.QtWidgets import QMenu
-from PyQt6.QtWidgets import QPlainTextEdit
-from PyQt6.QtWidgets import QPushButton
-from PyQt6.QtWidgets import QSystemTrayIcon
-from PyQt6.QtWidgets import QVBoxLayout
-from PyQt6.QtWidgets import QWidget
+from PyQt6.QtGui import QAction, QCloseEvent, QFont, QIcon
+from PyQt6.QtWidgets import (
+    QApplication,
+    QMainWindow,
+    QMenu,
+    QPlainTextEdit,
+    QPushButton,
+    QSystemTrayIcon,
+    QVBoxLayout,
+    QWidget,
+)
 
 from pkg_updater.handlers import PyQtHandler
 from pkg_updater.logger import root
 from pkg_updater.updater import UpdaterThread
 
 # fix taskbar icon for some windows version
-ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
-    "sandbox.pkgupdater"
-)
+ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("sandbox.pkgupdater")
 
 
 class MainWindow(QMainWindow):
@@ -114,6 +110,7 @@ def main():
     parser.add_argument("--interval", default=900, type=int)
     parser.add_argument("--delay-first", default=900, type=int)
     parser.add_argument("--minimize-to-tray", action="store_true")
+    parser.add_argument("--add-to-startup", action="store_true")
     args = parser.parse_args()
     app = QApplication([])
     window = MainWindow(app, args)
